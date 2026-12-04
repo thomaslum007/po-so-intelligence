@@ -1,0 +1,18 @@
+{
+  "name": "warehouse-packs",
+  "description": "Example warehouse pick list: quantities in the largest whole pack levels (a line that needs two levels becomes two rows). Synthetic example.",
+  "format": "xlsx",
+  "sheetName": "Pick list",
+  "mixedQuantities": "splitRows",
+  "columns": [
+    {"type": "field", "heading": "Customer", "source": "customerCode"},
+    {"type": "field", "heading": "PO number", "source": "poNumber"},
+    {"type": "field", "heading": "Required by", "source": "delivery", "dateFormat": "DD/MM/YYYY"},
+    {"type": "field", "heading": "SKU", "source": "skuKey"},
+    {"type": "field", "heading": "Product", "source": "productGroupDescription"},
+    {"type": "quantity", "heading": "Packs", "uomHeading": "Pack UOM",
+     "policy": {"kind": "largestWhole", "allowMixed": true}},
+    {"type": "field", "heading": "Source file", "source": "sourceFilename"},
+    {"type": "field", "heading": "Line", "source": "lineNo"}
+  ]
+}

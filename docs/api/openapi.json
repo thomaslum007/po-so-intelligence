@@ -1,0 +1,7402 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "PO/SO Intelligence",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers": {
+   "get": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Customers",
+    "operationId": "customers_api_v1_customers_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/CustomerOut"
+         },
+         "type": "array",
+         "title": "Response Customers Api V1 Customers Get"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "customers"
+    ],
+    "summary": "Create Customer",
+    "operationId": "create_customer_api_v1_customers_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomerIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomerOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/profiles": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Customer Profiles",
+    "operationId": "customer_profiles_api_v1_customers__code__profiles_get",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ProfileOut"
+         },
+         "title": "Response Customer Profiles Api V1 Customers  Code  Profiles Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Create Profile",
+    "description": "New draft version, from content or as a copy of an existing version. The version number is assigned.",
+    "operationId": "create_profile_api_v1_customers__code__profiles_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewProfileIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/schema": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Profile Schema",
+    "description": "JSON Schema for profiles (§8.3), for the editor.",
+    "operationId": "profile_schema_api_v1_profiles_schema_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Profile Schema Api V1 Profiles Schema Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/validate": {
+   "post": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Validate Profile",
+    "operationId": "validate_profile_api_v1_profiles_validate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Body"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Get Profile",
+    "operationId": "get_profile_api_v1_profiles__pid__get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Update Profile",
+    "description": "Only draft and testing versions change; a testing version goes back to draft.",
+    "operationId": "update_profile_api_v1_profiles__pid__put",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileUpdateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}/regression-run": {
+   "post": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Request Regression",
+    "description": "Queue a run of this version's current content over the customer's corpus (the worker runs it).",
+    "operationId": "request_regression_api_v1_profiles__pid__regression_run_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}/{action}": {
+   "post": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Profile Action",
+    "description": "§8.1 lifecycle. ``approve`` makes the version the customer's active one and retires the previous one;\n``rollback`` re-activates an earlier approved version. ``approve`` passes the §8.1 regression gate first (see\n``GET /profiles/{pid}/gate``).",
+    "operationId": "profile_action_api_v1_profiles__pid___action__post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "start-testing",
+        "submit-approval",
+        "withdraw",
+        "approve",
+        "retire",
+        "rollback"
+       ],
+       "type": "string",
+       "title": "Action"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/NoteIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/audit": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Audit Events",
+    "operationId": "audit_events_api_v1_audit_get",
+    "parameters": [
+     {
+      "name": "entity",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Entity"
+      }
+     },
+     {
+      "name": "entity_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Entity Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AuditOut"
+         },
+         "title": "Response Audit Events Api V1 Audit Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/master/import": {
+   "post": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Master Import",
+    "description": "Upload a master data workbook (docs/MASTER_DATA_FORMAT.md) as the raw body. It is stored as a new\nversion: ``draft`` if it has no errors, otherwise ``invalid`` with its problem list. Nothing is activated.",
+    "operationId": "master_import_api_v1_master_import_post",
+    "parameters": [
+     {
+      "name": "filename",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 255,
+       "title": "Filename"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MasterVersionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/master/versions": {
+   "get": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Master Versions",
+    "operationId": "master_versions_api_v1_master_versions_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/MasterVersionOut"
+         },
+         "type": "array",
+         "title": "Response Master Versions Api V1 Master Versions Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/master/versions/{vid}": {
+   "get": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Master Version",
+    "operationId": "master_version_api_v1_master_versions__vid__get",
+    "parameters": [
+     {
+      "name": "vid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Vid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MasterVersionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/master/versions/{vid}/activate": {
+   "post": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Master Activate",
+    "description": "Make this version the one the worker uses; the previously active version is retired.",
+    "operationId": "master_activate_api_v1_master_versions__vid__activate_post",
+    "parameters": [
+     {
+      "name": "vid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Vid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MasterVersionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/master/versions/{vid}/{table}": {
+   "get": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Master Rows",
+    "operationId": "master_rows_api_v1_master_versions__vid___table__get",
+    "parameters": [
+     {
+      "name": "vid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Vid"
+      }
+     },
+     {
+      "name": "table",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "uoms",
+        "products",
+        "variants",
+        "pack-levels"
+       ],
+       "type": "string",
+       "title": "Table"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "maxLength": 100
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "key prefix",
+       "title": "Q"
+      },
+      "description": "key prefix"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RowsOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/pack-overrides": {
+   "get": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Pack Overrides",
+    "operationId": "pack_overrides_api_v1_pack_overrides_get",
+    "parameters": [
+     {
+      "name": "customer_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/OverrideOut"
+         },
+         "title": "Response Pack Overrides Api V1 Pack Overrides Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/pack-overrides": {
+   "post": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Create Pack Override",
+    "description": "§12.3 customer-specific pack level. Created as a draft and checked against the active master data, so it\ncannot make conversions inconsistent. The worker uses it only after approval.",
+    "operationId": "create_pack_override_api_v1_customers__code__pack_overrides_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OverrideIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OverrideOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/pack-overrides/{oid}/{action}": {
+   "post": {
+    "tags": [
+     "master data"
+    ],
+    "summary": "Pack Override Action",
+    "operationId": "pack_override_action_api_v1_pack_overrides__oid___action__post",
+    "parameters": [
+     {
+      "name": "oid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Oid"
+      }
+     },
+     {
+      "name": "action",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "approve",
+        "retire"
+       ],
+       "type": "string",
+       "title": "Action"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OverrideOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/upload": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Upload",
+    "description": "Upload one file as the raw request body. The user selects the customer (§19); processing is queued.\nProduction uses the customer's active approved profile (409 if there is none); test mode may pick any\nversion that is not retired with ``profile_id`` (default: the newest).",
+    "operationId": "upload_api_v1_documents_upload_post",
+    "parameters": [
+     {
+      "name": "customer_code",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 40,
+       "title": "Customer Code"
+      }
+     },
+     {
+      "name": "filename",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 255,
+       "title": "Filename"
+      }
+     },
+     {
+      "name": "test_mode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Test Mode"
+      }
+     },
+     {
+      "name": "profile_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Profile Id"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Documents",
+    "operationId": "documents_api_v1_documents_get",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/DocumentOut"
+         },
+         "title": "Response Documents Api V1 Documents Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Document",
+    "operationId": "document_api_v1_documents__doc_id__get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DocumentOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/file": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Document File",
+    "description": "The original file, unchanged (for the viewer).",
+    "operationId": "document_file_api_v1_documents__doc_id__file_get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/process": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Process",
+    "description": "Queue (re)processing. Each run creates a new extraction; earlier ones are kept.",
+    "operationId": "process_api_v1_documents__doc_id__process_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/retry": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Retry",
+    "operationId": "retry_api_v1_documents__doc_id__retry_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/cancel": {
+   "post": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Cancel",
+    "operationId": "cancel_api_v1_documents__doc_id__cancel_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/order": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Order",
+    "description": "Header, lines (every cell with raw/normalized value and provenance), issues, page metadata, the\nreconciliation summary and the decision. ``extraction_id`` shows an earlier revision.",
+    "operationId": "order_api_v1_documents__doc_id__order_get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     },
+     {
+      "name": "extraction_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Extraction Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/revisions": {
+   "get": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Revisions",
+    "description": "Every extraction of the document, newest first: processing runs and review revisions.",
+    "operationId": "revisions_api_v1_documents__doc_id__revisions_get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RevisionOut"
+         },
+         "title": "Response Revisions Api V1 Documents  Doc Id  Revisions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/corrections": {
+   "get": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Corrections",
+    "operationId": "corrections_api_v1_documents__doc_id__corrections_get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CorrectionOut"
+         },
+         "title": "Response Corrections Api V1 Documents  Doc Id  Corrections Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Correct",
+    "description": "Record a batch of corrections and return the rebuilt order (a new revision). Converted and derived\nvalues cannot be edited (§12.8): they recompute. Bulk \"apply to all matching rows\" is one batch.",
+    "operationId": "correct_api_v1_documents__doc_id__corrections_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CorrectionsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/approve": {
+   "post": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Approve",
+    "description": "§16.6: refused in test mode and while blocking issues are open, unless overriding is switched on\n(``PO_ALLOW_BLOCKING_OVERRIDE``) and a reason is given. Stores the conversion snapshot (§12.6).",
+    "operationId": "approve_api_v1_documents__doc_id__approve_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/reject": {
+   "post": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Reject",
+    "operationId": "reject_api_v1_documents__doc_id__reject_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/issues": {
+   "get": {
+    "tags": [
+     "documents"
+    ],
+    "summary": "Issues",
+    "operationId": "issues_api_v1_documents__doc_id__issues_get",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/IssueOut"
+         },
+         "title": "Response Issues Api V1 Documents  Doc Id  Issues Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/corpus": {
+   "get": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Corpus",
+    "operationId": "corpus_api_v1_customers__code__corpus_get",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     },
+     {
+      "name": "include_retired",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Retired"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CorpusEntryOut"
+         },
+         "title": "Response Corpus Api V1 Customers  Code  Corpus Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Add Corpus",
+    "description": "Add a document to the customer's regression corpus (§23.1): an approved order is its own ground truth;\nany other document needs a truth file (``truth``, the corpus truth format).",
+    "operationId": "add_corpus_api_v1_customers__code__corpus_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CorpusIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CorpusEntryOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/corpus/{eid}/truth": {
+   "get": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Corpus Truth",
+    "operationId": "corpus_truth_api_v1_corpus__eid__truth_get",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Eid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Corpus Truth Api V1 Corpus  Eid  Truth Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/corpus/{eid}/retire": {
+   "post": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Retire Corpus",
+    "operationId": "retire_corpus_api_v1_corpus__eid__retire_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReasonIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CorpusEntryOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}/regression-runs": {
+   "get": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Profile Runs",
+    "operationId": "profile_runs_api_v1_profiles__pid__regression_runs_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RunOut"
+         },
+         "title": "Response Profile Runs Api V1 Profiles  Pid  Regression Runs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/regression-runs/{rid}": {
+   "get": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Regression Run",
+    "operationId": "regression_run_api_v1_regression_runs__rid__get",
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Rid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/regression-runs/{rid}/explain": {
+   "post": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Explain Regression",
+    "description": "Record why a regression is acceptable (e.g. the truth was wrong, or the change is intended).",
+    "operationId": "explain_regression_api_v1_regression_runs__rid__explain_post",
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Rid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExplainIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RunDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}/gate": {
+   "get": {
+    "tags": [
+     "regression"
+    ],
+    "summary": "Approval Gate",
+    "description": "Whether the §8.1 regression gate would let this version be approved now.",
+    "operationId": "approval_gate_api_v1_profiles__pid__gate_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/GateOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/profiles/{pid}/diff": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Profile Diff",
+    "description": "Field-by-field changes from version ``other`` to this one (JSON paths).",
+    "operationId": "profile_diff_api_v1_profiles__pid__diff_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Pid"
+      }
+     },
+     {
+      "name": "other",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Other"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/DiffOut"
+         },
+         "title": "Response Profile Diff Api V1 Profiles  Pid  Diff Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/suggestions": {
+   "get": {
+    "tags": [
+     "learning"
+    ],
+    "summary": "Suggestions",
+    "operationId": "suggestions_api_v1_suggestions_get",
+    "parameters": [
+     {
+      "name": "customer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": "open",
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/SuggestionOut"
+         },
+         "title": "Response Suggestions Api V1 Suggestions Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/suggestions/{sid}": {
+   "get": {
+    "tags": [
+     "learning"
+    ],
+    "summary": "Suggestion",
+    "operationId": "suggestion_api_v1_suggestions__sid__get",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Sid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SuggestionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/suggestions/apply": {
+   "post": {
+    "tags": [
+     "learning"
+    ],
+    "summary": "Apply Suggestions",
+    "description": "Approve suggestions: one new **draft** profile version with all of them (§17.5). It still has to be\ntested, regression-run and approved like any version.",
+    "operationId": "apply_suggestions_api_v1_customers__code__suggestions_apply_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApplySuggestionsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ProfileDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/suggestions/{sid}/reject": {
+   "post": {
+    "tags": [
+     "learning"
+    ],
+    "summary": "Reject Suggestion",
+    "operationId": "reject_suggestion_api_v1_suggestions__sid__reject_post",
+    "parameters": [
+     {
+      "name": "sid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Sid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReasonIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SuggestionDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/corrections": {
+   "get": {
+    "tags": [
+     "learning"
+    ],
+    "summary": "All Corrections",
+    "description": "Correction history across documents (§17.1-17.2), newest first.",
+    "operationId": "all_corrections_api_v1_corrections_get",
+    "parameters": [
+     {
+      "name": "customer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CorrectionOut"
+         },
+         "title": "Response All Corrections Api V1 Corrections Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/teach": {
+   "post": {
+    "tags": [
+     "review"
+    ],
+    "summary": "Teach",
+    "description": "Teach by clicking (§16.4): the text in the box becomes the field's value on this order (a recorded\ncorrection) and a profile suggestion (label alias or page region). The profile is not changed.",
+    "operationId": "teach_api_v1_documents__doc_id__teach_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeachIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Teach Api V1 Documents  Doc Id  Teach Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/llm-jobs": {
+   "get": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Jobs",
+    "operationId": "llm_jobs_api_v1_llm_jobs_get",
+    "parameters": [
+     {
+      "name": "document_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Document Id"
+      }
+     },
+     {
+      "name": "customer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "fallback",
+          "bootstrap",
+          "explain"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/LlmJobOut"
+         },
+         "title": "Response Llm Jobs Api V1 Llm Jobs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/llm-jobs/{jid}": {
+   "get": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Job",
+    "operationId": "llm_job_api_v1_llm_jobs__jid__get",
+    "parameters": [
+     {
+      "name": "jid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Jid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LlmJobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/llm-proposal": {
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Proposal",
+    "description": "Ask the local model to read one page (§10.2). The worker checks every value against the page's words\nand reconciles the lines with the printed total / line count. Nothing changes until a reviewer applies it.",
+    "operationId": "llm_proposal_api_v1_documents__doc_id__llm_proposal_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProposalIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LlmJobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/llm-jobs/{jid}/apply": {
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Apply",
+    "description": "Apply a proposal as LLM-sourced corrections: header values, and/or the lines (replacing the lines read on\nthat page). Every value is flagged; disagreements block approval until acknowledged with a reason.",
+    "operationId": "llm_apply_api_v1_llm_jobs__jid__apply_post",
+    "parameters": [
+     {
+      "name": "jid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Jid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApplyProposalIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OrderOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/documents/{doc_id}/explain-issue": {
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Explain",
+    "description": "A plain-language explanation of one issue, from the issue and its cells only. Labelled as LLM output.",
+    "operationId": "llm_explain_api_v1_documents__doc_id__explain_issue_post",
+    "parameters": [
+     {
+      "name": "doc_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Doc Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExplainIssueIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LlmJobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/bootstrap-samples": {
+   "get": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Samples",
+    "operationId": "samples_api_v1_customers__code__bootstrap_samples_get",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/SampleOut"
+         },
+         "title": "Response Samples Api V1 Customers  Code  Bootstrap Samples Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Add Sample",
+    "description": "Upload one sample PO (raw body) for bootstrapping a profile (§8.4). Stored, not processed.",
+    "operationId": "add_sample_api_v1_customers__code__bootstrap_samples_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     },
+     {
+      "name": "filename",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 255,
+       "title": "Filename"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SampleOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/octet-stream": {
+       "schema": {
+        "type": "string",
+        "format": "binary"
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/customers/{code}/bootstrap": {
+   "post": {
+    "tags": [
+     "llm"
+    ],
+    "summary": "Llm Bootstrap",
+    "description": "Draft a profile from 2–5 samples (§8.4). The result is a new *draft* version with every assumption in its\nnotes; it must be tested, regression-run and approved like any other version.",
+    "operationId": "llm_bootstrap_api_v1_customers__code__bootstrap_post",
+    "parameters": [
+     {
+      "name": "code",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BootstrapIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LlmJobOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/export-templates": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export Templates",
+    "operationId": "export_templates_api_v1_export_templates_get",
+    "parameters": [
+     {
+      "name": "include_retired",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Retired"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TemplateOut"
+         },
+         "title": "Response Export Templates Api V1 Export Templates Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Create Export Template",
+    "description": "Store as the next version of its name (earlier versions are retired). Content is immutable.",
+    "operationId": "create_export_template_api_v1_export_templates_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TemplateDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/export-templates/schema": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export Template Schema",
+    "operationId": "export_template_schema_api_v1_export_templates_schema_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Export Template Schema Api V1 Export Templates Schema Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/export-templates/validate": {
+   "post": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Validate Export Template",
+    "operationId": "validate_export_template_api_v1_export_templates_validate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "type": "object",
+        "title": "Body"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidationOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/export-templates/{tid}": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export Template",
+    "operationId": "export_template_api_v1_export_templates__tid__get",
+    "parameters": [
+     {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Tid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TemplateDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/export-templates/{tid}/retire": {
+   "post": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Retire Export Template",
+    "operationId": "retire_export_template_api_v1_export_templates__tid__retire_post",
+    "parameters": [
+     {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Tid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TemplateDetail"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports/candidates": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export Candidates",
+    "description": "Approved orders (not test mode) that an export with this filter would include.",
+    "operationId": "export_candidates_api_v1_exports_candidates_get",
+    "parameters": [
+     {
+      "name": "customer",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Customer"
+      }
+     },
+     {
+      "name": "approved_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Approved From"
+      }
+     },
+     {
+      "name": "approved_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Approved To"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/CandidateOut"
+         },
+         "title": "Response Export Candidates Api V1 Exports Candidates Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports": {
+   "post": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Create Export",
+    "description": "Approved orders only, unless ``include_unapproved`` (explicit documents + reason; file is watermarked).\nFails with 422 and every problem when any line cannot be expressed by the template; nothing is written.",
+    "operationId": "create_export_api_v1_exports_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExportIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Exports",
+    "operationId": "exports_api_v1_exports_get",
+    "parameters": [
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ExportOut"
+         },
+         "title": "Response Exports Api V1 Exports Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports/{xid}": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export ",
+    "operationId": "export__api_v1_exports__xid__get",
+    "parameters": [
+     {
+      "name": "xid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Xid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/exports/{xid}/file": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export File",
+    "operationId": "export_file_api_v1_exports__xid__file_get",
+    "parameters": [
+     {
+      "name": "xid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Xid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/tasks": {
+   "get": {
+    "tags": [
+     "tasks"
+    ],
+    "summary": "Tasks",
+    "operationId": "tasks_api_v1_tasks_get",
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TaskOut"
+         },
+         "title": "Response Tasks Api V1 Tasks Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/tasks/{task_id}": {
+   "get": {
+    "tags": [
+     "tasks"
+    ],
+    "summary": "Task",
+    "operationId": "task_api_v1_tasks__task_id__get",
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Task Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TaskOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/tasks/{task_id}/cancel": {
+   "post": {
+    "tags": [
+     "tasks"
+    ],
+    "summary": "Task Cancel",
+    "operationId": "task_cancel_api_v1_tasks__task_id__cancel_post",
+    "parameters": [
+     {
+      "name": "task_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Task Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ActionOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ActionOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "task_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Task Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "ActionOut"
+   },
+   "ApplyProposalIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "header": {
+      "type": "boolean",
+      "title": "Header",
+      "default": true
+     },
+     "lines": {
+      "type": "boolean",
+      "title": "Lines",
+      "default": true
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision",
+     "reason"
+    ],
+    "title": "ApplyProposalIn"
+   },
+   "ApplySuggestionsIn": {
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Ids"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "title": "ApplySuggestionsIn"
+   },
+   "AuditOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "action": {
+      "type": "string",
+      "title": "Action"
+     },
+     "entity": {
+      "type": "string",
+      "title": "Entity"
+     },
+     "entity_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity Id"
+     },
+     "detail": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "at",
+     "actor",
+     "action",
+     "entity",
+     "entity_id",
+     "detail"
+    ],
+    "title": "AuditOut"
+   },
+   "BootstrapIn": {
+    "properties": {
+     "sample_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 5,
+      "minItems": 2,
+      "title": "Sample Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "sample_ids"
+    ],
+    "title": "BootstrapIn"
+   },
+   "CandidateOut": {
+    "properties": {
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "original_name": {
+      "type": "string",
+      "title": "Original Name"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "po_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Po Number"
+     },
+     "approved_at": {
+      "type": "string",
+      "title": "Approved At"
+     },
+     "approver": {
+      "type": "string",
+      "title": "Approver"
+     },
+     "line_count": {
+      "type": "integer",
+      "title": "Line Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id",
+     "original_name",
+     "customer_code",
+     "po_number",
+     "approved_at",
+     "approver",
+     "line_count"
+    ],
+    "title": "CandidateOut"
+   },
+   "ChangeIn": {
+    "properties": {
+     "op": {
+      "type": "string",
+      "enum": [
+       "setHeader",
+       "setLine",
+       "addLine",
+       "deleteLine",
+       "ackIssue"
+      ],
+      "title": "Op"
+     },
+     "line": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Line"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "after": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "After"
+     },
+     "cells": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "anyOf": [
+          {
+           "type": "string",
+           "maxLength": 500
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cells"
+     }
+    },
+    "type": "object",
+    "required": [
+     "op"
+    ],
+    "title": "ChangeIn",
+    "description": "``setHeader`` (field, value), ``setLine`` (line, field, value), ``addLine`` (after, cells),\n``deleteLine`` (line), ``ackIssue`` (field = issue code; reading problems only, needs the batch reason).\nValues are typed in canonical form: numbers ``1234.5``, dates ``YYYY-MM-DD``."
+   },
+   "CorpusEntryOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "original_name": {
+      "type": "string",
+      "title": "Original Name"
+     },
+     "truth_status": {
+      "type": "string",
+      "title": "Truth Status"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "header_fields": {
+      "type": "integer",
+      "title": "Header Fields"
+     },
+     "lines": {
+      "type": "integer",
+      "title": "Lines"
+     },
+     "added_by": {
+      "type": "string",
+      "title": "Added By"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "retired_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired By"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "document_id",
+     "original_name",
+     "truth_status",
+     "source",
+     "status",
+     "note",
+     "header_fields",
+     "lines",
+     "added_by",
+     "added_at",
+     "retired_by",
+     "retired_at"
+    ],
+    "title": "CorpusEntryOut"
+   },
+   "CorpusIn": {
+    "properties": {
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "truth": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Truth"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id"
+    ],
+    "title": "CorpusIn"
+   },
+   "CorrectionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "root_extraction_id": {
+      "type": "integer",
+      "title": "Root Extraction Id"
+     },
+     "made_on_extraction_id": {
+      "type": "integer",
+      "title": "Made On Extraction Id"
+     },
+     "result_extraction_id": {
+      "type": "integer",
+      "title": "Result Extraction Id"
+     },
+     "op": {
+      "type": "string",
+      "title": "Op"
+     },
+     "line_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Line Key"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "after_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "After Key"
+     },
+     "old_raw": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Old Raw"
+     },
+     "old_value": {
+      "title": "Old Value"
+     },
+     "new_raw": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "New Raw"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source",
+      "default": "reviewer"
+     },
+     "llm_job_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Job Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "document_id",
+     "root_extraction_id",
+     "made_on_extraction_id",
+     "result_extraction_id",
+     "op",
+     "line_key",
+     "field",
+     "after_key",
+     "old_raw",
+     "old_value",
+     "new_raw",
+     "reason",
+     "actor",
+     "at"
+    ],
+    "title": "CorrectionOut"
+   },
+   "CorrectionsIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision",
+      "description": "the extraction id the changes were made on (stale-edit check)"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "changes": {
+      "items": {
+       "$ref": "#/components/schemas/ChangeIn"
+      },
+      "type": "array",
+      "maxItems": 500,
+      "minItems": 1,
+      "title": "Changes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision",
+     "changes"
+    ],
+    "title": "CorrectionsIn"
+   },
+   "CustomerIn": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_\\-]{1,40}$",
+      "title": "Code"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code"
+    ],
+    "title": "CustomerIn"
+   },
+   "CustomerOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "latest_profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "active_profile": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ProfileOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "code",
+     "name",
+     "latest_profile",
+     "active_profile"
+    ],
+    "title": "CustomerOut"
+   },
+   "DecisionIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision"
+    ],
+    "title": "DecisionIn"
+   },
+   "DecisionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "decision": {
+      "type": "string",
+      "title": "Decision"
+     },
+     "extraction_id": {
+      "type": "integer",
+      "title": "Extraction Id"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "overridden_issues": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Overridden Issues"
+     },
+     "snapshot": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Snapshot"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "decision",
+     "extraction_id",
+     "actor",
+     "at",
+     "reason",
+     "overridden_issues",
+     "snapshot"
+    ],
+    "title": "DecisionOut"
+   },
+   "DiffOut": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "change": {
+      "type": "string",
+      "title": "Change"
+     },
+     "old": {
+      "title": "Old"
+     },
+     "new": {
+      "title": "New"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "change",
+     "old",
+     "new"
+    ],
+    "title": "DiffOut"
+   },
+   "DocumentOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "original_name": {
+      "type": "string",
+      "title": "Original Name"
+     },
+     "content_type": {
+      "type": "string",
+      "title": "Content Type"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "profile_version": {
+      "type": "integer",
+      "title": "Profile Version"
+     },
+     "profile_status": {
+      "type": "string",
+      "title": "Profile Status"
+     },
+     "test_mode": {
+      "type": "boolean",
+      "title": "Test Mode"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "uploaded_by": {
+      "type": "string",
+      "title": "Uploaded By"
+     },
+     "uploaded_at": {
+      "type": "string",
+      "title": "Uploaded At"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "current_extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Current Extraction Id"
+     },
+     "line_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Line Count"
+     },
+     "blocking_count": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Blocking Count"
+     },
+     "duplicate_of": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Duplicate Of"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "original_name",
+     "content_type",
+     "size_bytes",
+     "sha256",
+     "customer_code",
+     "profile_version",
+     "profile_status",
+     "test_mode",
+     "status",
+     "uploaded_by",
+     "uploaded_at",
+     "updated_at",
+     "error",
+     "current_extraction_id",
+     "line_count",
+     "blocking_count",
+     "duplicate_of"
+    ],
+    "title": "DocumentOut"
+   },
+   "EvidenceOut": {
+    "properties": {
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "original_name": {
+      "type": "string",
+      "title": "Original Name"
+     },
+     "extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Extraction Id"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     },
+     "detail": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Detail"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id",
+     "original_name",
+     "extraction_id",
+     "source",
+     "detail",
+     "actor",
+     "at"
+    ],
+    "title": "EvidenceOut"
+   },
+   "ExplainIn": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "maxLength": 300,
+      "title": "Key"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "reason"
+    ],
+    "title": "ExplainIn"
+   },
+   "ExplainIssueIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "seq": {
+      "type": "integer",
+      "title": "Seq"
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision",
+     "seq"
+    ],
+    "title": "ExplainIssueIn"
+   },
+   "ExplanationOut": {
+    "properties": {
+     "item_key": {
+      "type": "string",
+      "title": "Item Key"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item_key",
+     "reason",
+     "actor",
+     "at"
+    ],
+    "title": "ExplanationOut"
+   },
+   "ExportIn": {
+    "properties": {
+     "template_id": {
+      "type": "integer",
+      "title": "Template Id"
+     },
+     "document_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "integer"
+        },
+        "type": "array",
+        "maxItems": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Ids"
+     },
+     "customer": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 64
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer"
+     },
+     "approved_from": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved From"
+     },
+     "approved_to": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved To"
+     },
+     "include_unapproved": {
+      "type": "boolean",
+      "title": "Include Unapproved",
+      "default": false
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "template_id"
+    ],
+    "title": "ExportIn"
+   },
+   "ExportOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "template_id": {
+      "type": "integer",
+      "title": "Template Id"
+     },
+     "template_name": {
+      "type": "string",
+      "title": "Template Name"
+     },
+     "template_version": {
+      "type": "integer",
+      "title": "Template Version"
+     },
+     "format": {
+      "type": "string",
+      "title": "Format"
+     },
+     "include_unapproved": {
+      "type": "boolean",
+      "title": "Include Unapproved"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "filter": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Filter"
+     },
+     "document_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Document Ids"
+     },
+     "extraction_ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Extraction Ids"
+     },
+     "row_count": {
+      "type": "integer",
+      "title": "Row Count"
+     },
+     "file_name": {
+      "type": "string",
+      "title": "File Name"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "actor": {
+      "type": "string",
+      "title": "Actor"
+     },
+     "at": {
+      "type": "string",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "template_id",
+     "template_name",
+     "template_version",
+     "format",
+     "include_unapproved",
+     "reason",
+     "filter",
+     "document_ids",
+     "extraction_ids",
+     "row_count",
+     "file_name",
+     "sha256",
+     "size_bytes",
+     "actor",
+     "at"
+    ],
+    "title": "ExportOut"
+   },
+   "GateOut": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "title": "Ok"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok",
+     "detail"
+    ],
+    "title": "GateOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "core_version": {
+      "type": "string",
+      "title": "Core Version"
+     },
+     "database": {
+      "type": "string",
+      "title": "Database"
+     },
+     "worker": {
+      "type": "string",
+      "title": "Worker"
+     },
+     "ocr_engine": {
+      "type": "string",
+      "title": "Ocr Engine"
+     },
+     "queue": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Queue"
+     },
+     "allow_blocking_override": {
+      "type": "boolean",
+      "title": "Allow Blocking Override"
+     },
+     "llm_engine": {
+      "type": "string",
+      "title": "Llm Engine",
+      "default": "none"
+     },
+     "llm_model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Llm Model"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "version",
+     "core_version",
+     "database",
+     "worker",
+     "ocr_engine",
+     "queue",
+     "allow_blocking_override"
+    ],
+    "title": "Health"
+   },
+   "IssueOut": {
+    "properties": {
+     "seq": {
+      "type": "integer",
+      "title": "Seq"
+     },
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "severity": {
+      "type": "string",
+      "title": "Severity"
+     },
+     "blocking": {
+      "type": "boolean",
+      "title": "Blocking"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "field": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Field"
+     },
+     "line_no": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Line No"
+     },
+     "evidence": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Evidence"
+     },
+     "recommended_action": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recommended Action"
+     }
+    },
+    "type": "object",
+    "required": [
+     "seq",
+     "code",
+     "severity",
+     "blocking",
+     "message",
+     "field",
+     "line_no",
+     "evidence",
+     "recommended_action"
+    ],
+    "title": "IssueOut"
+   },
+   "LineOut": {
+    "properties": {
+     "line_no": {
+      "type": "integer",
+      "title": "Line No"
+     },
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "source_row": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Row"
+     },
+     "product_group_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Product Group Id"
+     },
+     "sku_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sku Key"
+     },
+     "ordered_quantity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ordered Quantity"
+     },
+     "ordered_uom": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ordered Uom"
+     },
+     "base_quantity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Base Quantity"
+     },
+     "base_uom": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Base Uom"
+     },
+     "cells": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Cells"
+     },
+     "conversion": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conversion"
+     }
+    },
+    "type": "object",
+    "required": [
+     "line_no",
+     "key",
+     "source_row",
+     "product_group_id",
+     "sku_key",
+     "ordered_quantity",
+     "ordered_uom",
+     "base_quantity",
+     "base_uom",
+     "cells",
+     "conversion"
+    ],
+    "title": "LineOut"
+   },
+   "LlmJobOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "customer": {
+      "type": "string",
+      "title": "Customer"
+     },
+     "document_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Document Id"
+     },
+     "extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Extraction Id"
+     },
+     "input": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Input"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "model": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model"
+     },
+     "requested_by": {
+      "type": "string",
+      "title": "Requested By"
+     },
+     "requested_at": {
+      "type": "string",
+      "title": "Requested At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seconds"
+     },
+     "output": {
+      "title": "Output"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "result_profile_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Profile Id"
+     },
+     "applied": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Applied",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "customer",
+     "document_id",
+     "extraction_id",
+     "input",
+     "status",
+     "model",
+     "requested_by",
+     "requested_at",
+     "started_at",
+     "finished_at",
+     "seconds",
+     "output",
+     "error",
+     "result_profile_id"
+    ],
+    "title": "LlmJobOut"
+   },
+   "MasterProblem": {
+    "properties": {
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "sheet": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sheet"
+     },
+     "row": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Row"
+     },
+     "column": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Column"
+     }
+    },
+    "type": "object",
+    "required": [
+     "level",
+     "code",
+     "message",
+     "sheet",
+     "row",
+     "column"
+    ],
+    "title": "MasterProblem"
+   },
+   "MasterVersionDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "source_name": {
+      "type": "string",
+      "title": "Source Name"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "created_by": {
+      "type": "string",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "activated_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activated By"
+     },
+     "activated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activated At"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Counts"
+     },
+     "error_count": {
+      "type": "integer",
+      "title": "Error Count"
+     },
+     "warning_count": {
+      "type": "integer",
+      "title": "Warning Count"
+     },
+     "problems": {
+      "items": {
+       "$ref": "#/components/schemas/MasterProblem"
+      },
+      "type": "array",
+      "title": "Problems"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "source_name",
+     "sha256",
+     "created_by",
+     "created_at",
+     "activated_by",
+     "activated_at",
+     "retired_at",
+     "counts",
+     "error_count",
+     "warning_count",
+     "problems"
+    ],
+    "title": "MasterVersionDetail"
+   },
+   "MasterVersionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "source_name": {
+      "type": "string",
+      "title": "Source Name"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "created_by": {
+      "type": "string",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "activated_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activated By"
+     },
+     "activated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Activated At"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     },
+     "counts": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Counts"
+     },
+     "error_count": {
+      "type": "integer",
+      "title": "Error Count"
+     },
+     "warning_count": {
+      "type": "integer",
+      "title": "Warning Count"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "source_name",
+     "sha256",
+     "created_by",
+     "created_at",
+     "activated_by",
+     "activated_at",
+     "retired_at",
+     "counts",
+     "error_count",
+     "warning_count"
+    ],
+    "title": "MasterVersionOut"
+   },
+   "NewProfileIn": {
+    "properties": {
+     "profile": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile"
+     },
+     "based_on_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Based On Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "title": "NewProfileIn",
+    "description": "Either the full profile JSON or the id of a version of the same customer to copy."
+   },
+   "NoteIn": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "title": "NoteIn"
+   },
+   "OrderOut": {
+    "properties": {
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "extraction_id": {
+      "type": "integer",
+      "title": "Extraction Id"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "core_version": {
+      "type": "string",
+      "title": "Core Version"
+     },
+     "parser": {
+      "type": "string",
+      "title": "Parser"
+     },
+     "test_mode": {
+      "type": "boolean",
+      "title": "Test Mode"
+     },
+     "seconds": {
+      "type": "number",
+      "title": "Seconds"
+     },
+     "header": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Header"
+     },
+     "product_groups": {
+      "items": {},
+      "type": "array",
+      "title": "Product Groups"
+     },
+     "comments": {
+      "items": {},
+      "type": "array",
+      "title": "Comments"
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LineOut"
+      },
+      "type": "array",
+      "title": "Lines"
+     },
+     "issues": {
+      "items": {
+       "$ref": "#/components/schemas/IssueOut"
+      },
+      "type": "array",
+      "title": "Issues"
+     },
+     "pages": {
+      "items": {
+       "$ref": "#/components/schemas/PageOut"
+      },
+      "type": "array",
+      "title": "Pages"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "parent_extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Extraction Id"
+     },
+     "root_extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Root Extraction Id"
+     },
+     "is_current": {
+      "type": "boolean",
+      "title": "Is Current"
+     },
+     "correctable": {
+      "type": "boolean",
+      "title": "Correctable"
+     },
+     "profile_id": {
+      "type": "integer",
+      "title": "Profile Id"
+     },
+     "master_version_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Master Version Id"
+     },
+     "reconciliation": {
+      "items": {
+       "$ref": "#/components/schemas/ReconOut"
+      },
+      "type": "array",
+      "title": "Reconciliation"
+     },
+     "decision": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/DecisionOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "document_id",
+     "extraction_id",
+     "created_at",
+     "core_version",
+     "parser",
+     "test_mode",
+     "seconds",
+     "header",
+     "product_groups",
+     "comments",
+     "lines",
+     "issues",
+     "pages",
+     "kind",
+     "parent_extraction_id",
+     "root_extraction_id",
+     "is_current",
+     "correctable",
+     "profile_id",
+     "master_version_id",
+     "reconciliation",
+     "decision"
+    ],
+    "title": "OrderOut"
+   },
+   "OverrideIn": {
+    "properties": {
+     "item": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Item"
+     },
+     "from_uom": {
+      "type": "string",
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "From Uom"
+     },
+     "to_uom": {
+      "type": "string",
+      "maxLength": 20,
+      "minLength": 1,
+      "title": "To Uom"
+     },
+     "factor": {
+      "type": "string",
+      "maxLength": 30,
+      "minLength": 1,
+      "title": "Factor",
+      "description": "exact decimal, e.g. \"12\" or \"12.5\""
+     },
+     "effective_from": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective From"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "item",
+     "from_uom",
+     "to_uom",
+     "factor"
+    ],
+    "title": "OverrideIn"
+   },
+   "OverrideOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "item": {
+      "type": "string",
+      "title": "Item"
+     },
+     "from_uom": {
+      "type": "string",
+      "title": "From Uom"
+     },
+     "to_uom": {
+      "type": "string",
+      "title": "To Uom"
+     },
+     "factor": {
+      "type": "string",
+      "title": "Factor"
+     },
+     "level_version": {
+      "type": "integer",
+      "title": "Level Version"
+     },
+     "effective_from": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effective From"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "created_by": {
+      "type": "string",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "approved_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved By"
+     },
+     "approved_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved At"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "item",
+     "from_uom",
+     "to_uom",
+     "factor",
+     "level_version",
+     "effective_from",
+     "status",
+     "reason",
+     "created_by",
+     "created_at",
+     "approved_by",
+     "approved_at",
+     "retired_at"
+    ],
+    "title": "OverrideOut"
+   },
+   "PageOut": {
+    "properties": {
+     "page_no": {
+      "type": "integer",
+      "title": "Page No"
+     },
+     "width": {
+      "type": "number",
+      "title": "Width"
+     },
+     "height": {
+      "type": "number",
+      "title": "Height"
+     },
+     "rotation": {
+      "type": "integer",
+      "title": "Rotation"
+     },
+     "word_count": {
+      "type": "integer",
+      "title": "Word Count"
+     },
+     "text_layer": {
+      "type": "string",
+      "title": "Text Layer"
+     },
+     "text_layer_reasons": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Text Layer Reasons"
+     },
+     "ocr_words": {
+      "type": "integer",
+      "title": "Ocr Words"
+     },
+     "deskew_degrees": {
+      "type": "number",
+      "title": "Deskew Degrees"
+     }
+    },
+    "type": "object",
+    "required": [
+     "page_no",
+     "width",
+     "height",
+     "rotation",
+     "word_count",
+     "text_layer",
+     "text_layer_reasons",
+     "ocr_words",
+     "deskew_degrees"
+    ],
+    "title": "PageOut"
+   },
+   "Problem": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "message"
+    ],
+    "title": "Problem"
+   },
+   "ProfileDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "is_active": {
+      "type": "boolean",
+      "title": "Is Active"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "imported_at": {
+      "type": "string",
+      "title": "Imported At"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "approved_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved By"
+     },
+     "approved_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved At"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     },
+     "based_on_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Based On Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "profile": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Profile"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "version",
+     "status",
+     "is_active",
+     "sha256",
+     "source",
+     "imported_at",
+     "created_by",
+     "updated_at",
+     "approved_by",
+     "approved_at",
+     "retired_at",
+     "based_on_id",
+     "note",
+     "profile"
+    ],
+    "title": "ProfileDetail"
+   },
+   "ProfileOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "is_active": {
+      "type": "boolean",
+      "title": "Is Active"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "imported_at": {
+      "type": "string",
+      "title": "Imported At"
+     },
+     "created_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Created By"
+     },
+     "updated_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "approved_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved By"
+     },
+     "approved_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Approved At"
+     },
+     "retired_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retired At"
+     },
+     "based_on_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Based On Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "version",
+     "status",
+     "is_active",
+     "sha256",
+     "source",
+     "imported_at",
+     "created_by",
+     "updated_at",
+     "approved_by",
+     "approved_at",
+     "retired_at",
+     "based_on_id",
+     "note"
+    ],
+    "title": "ProfileOut"
+   },
+   "ProfileUpdateIn": {
+    "properties": {
+     "profile": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Profile"
+     },
+     "expected_sha256": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Sha256"
+     }
+    },
+    "type": "object",
+    "required": [
+     "profile"
+    ],
+    "title": "ProfileUpdateIn"
+   },
+   "ProposalIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "page": {
+      "type": "integer",
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Page",
+      "default": 1
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision"
+    ],
+    "title": "ProposalIn"
+   },
+   "ReasonIn": {
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "title": "ReasonIn"
+   },
+   "ReconOut": {
+    "properties": {
+     "check": {
+      "type": "string",
+      "title": "Check"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "detail": {
+      "type": "string",
+      "title": "Detail"
+     },
+     "lines": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Lines"
+     }
+    },
+    "type": "object",
+    "required": [
+     "check",
+     "label",
+     "status",
+     "detail",
+     "lines"
+    ],
+    "title": "ReconOut"
+   },
+   "RevisionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "parent_extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent Extraction Id"
+     },
+     "root_extraction_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Root Extraction Id"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "line_count": {
+      "type": "integer",
+      "title": "Line Count"
+     },
+     "issue_count": {
+      "type": "integer",
+      "title": "Issue Count"
+     },
+     "blocking_count": {
+      "type": "integer",
+      "title": "Blocking Count"
+     },
+     "is_current": {
+      "type": "boolean",
+      "title": "Is Current"
+     },
+     "correctable": {
+      "type": "boolean",
+      "title": "Correctable"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "parent_extraction_id",
+     "root_extraction_id",
+     "created_at",
+     "line_count",
+     "issue_count",
+     "blocking_count",
+     "is_current",
+     "correctable"
+    ],
+    "title": "RevisionOut"
+   },
+   "RowsOut": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "rows": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "rows"
+    ],
+    "title": "RowsOut"
+   },
+   "RunDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "profile_id": {
+      "type": "integer",
+      "title": "Profile Id"
+     },
+     "profile_version": {
+      "type": "integer",
+      "title": "Profile Version"
+     },
+     "profile_sha256": {
+      "type": "string",
+      "title": "Profile Sha256"
+     },
+     "content_current": {
+      "type": "boolean",
+      "title": "Content Current"
+     },
+     "baseline_profile_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline Profile Id"
+     },
+     "baseline_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline Version"
+     },
+     "master_version_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Master Version Id"
+     },
+     "corpus_entries": {
+      "type": "integer",
+      "title": "Corpus Entries"
+     },
+     "corpus_current": {
+      "type": "boolean",
+      "title": "Corpus Current"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "requested_by": {
+      "type": "string",
+      "title": "Requested By"
+     },
+     "requested_at": {
+      "type": "string",
+      "title": "Requested At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Summary"
+     },
+     "results": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "array",
+      "title": "Results"
+     },
+     "explanations": {
+      "items": {
+       "$ref": "#/components/schemas/ExplanationOut"
+      },
+      "type": "array",
+      "title": "Explanations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "profile_id",
+     "profile_version",
+     "profile_sha256",
+     "content_current",
+     "baseline_profile_id",
+     "baseline_version",
+     "master_version_id",
+     "corpus_entries",
+     "corpus_current",
+     "status",
+     "requested_by",
+     "requested_at",
+     "started_at",
+     "finished_at",
+     "error",
+     "summary",
+     "results",
+     "explanations"
+    ],
+    "title": "RunDetail"
+   },
+   "RunOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "profile_id": {
+      "type": "integer",
+      "title": "Profile Id"
+     },
+     "profile_version": {
+      "type": "integer",
+      "title": "Profile Version"
+     },
+     "profile_sha256": {
+      "type": "string",
+      "title": "Profile Sha256"
+     },
+     "content_current": {
+      "type": "boolean",
+      "title": "Content Current"
+     },
+     "baseline_profile_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline Profile Id"
+     },
+     "baseline_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Baseline Version"
+     },
+     "master_version_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Master Version Id"
+     },
+     "corpus_entries": {
+      "type": "integer",
+      "title": "Corpus Entries"
+     },
+     "corpus_current": {
+      "type": "boolean",
+      "title": "Corpus Current"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "requested_by": {
+      "type": "string",
+      "title": "Requested By"
+     },
+     "requested_at": {
+      "type": "string",
+      "title": "Requested At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Summary"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "profile_id",
+     "profile_version",
+     "profile_sha256",
+     "content_current",
+     "baseline_profile_id",
+     "baseline_version",
+     "master_version_id",
+     "corpus_entries",
+     "corpus_current",
+     "status",
+     "requested_by",
+     "requested_at",
+     "started_at",
+     "finished_at",
+     "error",
+     "summary"
+    ],
+    "title": "RunOut"
+   },
+   "SampleOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "original_name": {
+      "type": "string",
+      "title": "Original Name"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "uploaded_by": {
+      "type": "string",
+      "title": "Uploaded By"
+     },
+     "uploaded_at": {
+      "type": "string",
+      "title": "Uploaded At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "sha256",
+     "original_name",
+     "size_bytes",
+     "uploaded_by",
+     "uploaded_at"
+    ],
+    "title": "SampleOut"
+   },
+   "SuggestionDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "target": {
+      "type": "string",
+      "title": "Target"
+     },
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "value": {
+      "title": "Value"
+     },
+     "replaces": {
+      "title": "Replaces"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "evidence_count": {
+      "type": "integer",
+      "title": "Evidence Count"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "decided_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided By"
+     },
+     "decided_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided At"
+     },
+     "decision_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decision Reason"
+     },
+     "result_profile_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Profile Id"
+     },
+     "evidence": {
+      "items": {
+       "$ref": "#/components/schemas/EvidenceOut"
+      },
+      "type": "array",
+      "title": "Evidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "kind",
+     "target",
+     "key",
+     "value",
+     "replaces",
+     "description",
+     "status",
+     "evidence_count",
+     "created_at",
+     "decided_by",
+     "decided_at",
+     "decision_reason",
+     "result_profile_id",
+     "evidence"
+    ],
+    "title": "SuggestionDetail"
+   },
+   "SuggestionOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "customer_code": {
+      "type": "string",
+      "title": "Customer Code"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "target": {
+      "type": "string",
+      "title": "Target"
+     },
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "value": {
+      "title": "Value"
+     },
+     "replaces": {
+      "title": "Replaces"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "evidence_count": {
+      "type": "integer",
+      "title": "Evidence Count"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "decided_by": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided By"
+     },
+     "decided_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decided At"
+     },
+     "decision_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Decision Reason"
+     },
+     "result_profile_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Profile Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "customer_code",
+     "kind",
+     "target",
+     "key",
+     "value",
+     "replaces",
+     "description",
+     "status",
+     "evidence_count",
+     "created_at",
+     "decided_by",
+     "decided_at",
+     "decision_reason",
+     "result_profile_id"
+    ],
+    "title": "SuggestionOut"
+   },
+   "TaskOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "document_id": {
+      "type": "integer",
+      "title": "Document Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "attempts": {
+      "type": "integer",
+      "title": "Attempts"
+     },
+     "max_attempts": {
+      "type": "integer",
+      "title": "Max Attempts"
+     },
+     "cancel_requested": {
+      "type": "boolean",
+      "title": "Cancel Requested"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "document_id",
+     "kind",
+     "status",
+     "attempts",
+     "max_attempts",
+     "cancel_requested",
+     "created_at",
+     "started_at",
+     "finished_at",
+     "error"
+    ],
+    "title": "TaskOut"
+   },
+   "TeachIn": {
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "title": "Revision"
+     },
+     "field": {
+      "type": "string",
+      "maxLength": 40,
+      "title": "Field"
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Page"
+     },
+     "x0": {
+      "type": "number",
+      "title": "X0"
+     },
+     "top": {
+      "type": "number",
+      "title": "Top"
+     },
+     "x1": {
+      "type": "number",
+      "title": "X1"
+     },
+     "bottom": {
+      "type": "number",
+      "title": "Bottom"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Value"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "revision",
+     "field",
+     "page",
+     "x0",
+     "top",
+     "x1",
+     "bottom"
+    ],
+    "title": "TeachIn"
+   },
+   "TemplateDetail": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "format": {
+      "type": "string",
+      "title": "Format"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "created_by": {
+      "type": "string",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "template": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Template"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "version",
+     "status",
+     "format",
+     "description",
+     "sha256",
+     "source",
+     "created_by",
+     "created_at",
+     "template"
+    ],
+    "title": "TemplateDetail"
+   },
+   "TemplateOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "format": {
+      "type": "string",
+      "title": "Format"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source"
+     },
+     "created_by": {
+      "type": "string",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "version",
+     "status",
+     "format",
+     "description",
+     "sha256",
+     "source",
+     "created_by",
+     "created_at"
+    ],
+    "title": "TemplateOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "ValidationOut": {
+    "properties": {
+     "valid": {
+      "type": "boolean",
+      "title": "Valid"
+     },
+     "problems": {
+      "items": {
+       "$ref": "#/components/schemas/Problem"
+      },
+      "type": "array",
+      "title": "Problems"
+     }
+    },
+    "type": "object",
+    "required": [
+     "valid",
+     "problems"
+    ],
+    "title": "ValidationOut"
+   }
+  }
+ }
+}

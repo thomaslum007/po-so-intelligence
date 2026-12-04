@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "customerCode": "TWOROW",
+  "customerName": "Synthetic two-row customer (not a real company)",
+  "profileVersion": 1,
+  "status": "draft",
+  "identification": {
+    "letterheadText": [
+      "SYNTHETIC TWO-ROW CUSTOMER"
+    ]
+  },
+  "header": {
+    "poNumber": {
+      "aliases": [
+        "NO."
+      ],
+      "strategy": "labelRight",
+      "type": "string",
+      "required": true
+    },
+    "poDate": {
+      "aliases": [
+        "DATE"
+      ],
+      "strategy": "labelRight",
+      "type": "date",
+      "formats": [
+        "Month DD, YYYY"
+      ],
+      "required": true
+    },
+    "delivery": {
+      "aliases": [
+        "DELIVERY"
+      ],
+      "strategy": "labelRight",
+      "type": "dateOrTerm",
+      "formats": [
+        "YYYY/MM/DD"
+      ]
+    },
+    "destination": {
+      "aliases": [
+        "TO"
+      ],
+      "strategy": "labelRight",
+      "type": "text"
+    },
+    "paymentTerms": {
+      "aliases": [
+        "PAYMENT"
+      ],
+      "strategy": "labelRight",
+      "type": "text"
+    },
+    "incoterm": {
+      "aliases": [
+        "TradeTerms"
+      ],
+      "strategy": "labelRight",
+      "type": "string"
+    },
+    "printedTotalQuantity": {
+      "strategy": "totalRow",
+      "totalColumn": "quantityWithUom",
+      "type": "decimal"
+    },
+    "printedTotalAmount": {
+      "strategy": "totalRow",
+      "totalColumn": "amount",
+      "type": "decimal"
+    }
+  },
+  "extraFields": {
+    "shipFrom": {
+      "aliases": [
+        "FROM"
+      ],
+      "strategy": "labelRight",
+      "type": "string"
+    },
+    "packing": {
+      "aliases": [
+        "PACKING"
+      ],
+      "strategy": "labelRight",
+      "type": "string"
+    },
+    "internalUse": {
+      "aliases": [
+        "Internal Use"
+      ],
+      "strategy": "labelRight",
+      "type": "string"
+    }
+  },
+  "lineTable": {
+    "layout": "rowPerVariant",
+    "headerAnchors": [
+      "Code",
+      "Quantity",
+      "Unit Price",
+      "Amount"
+    ],
+    "headerRowsBelow": 1,
+    "columns": {
+      "Code": "barcode",
+      "Quantity": "quantityWithUom",
+      "Unit Price": "unitPrice",
+      "Amount": "amount"
+    },
+    "rowRules": {
+      "totalRowKeywords": [
+        "TOTAL"
+      ],
+      "stopAfterTotal": true,
+      "afterTotalRows": "block",
+      "dataRequires": [
+        "quantityWithUom"
+      ],
+      "descriptionOnlyRows": "continuation"
+    },
+    "derive": [
+      {
+        "source": "barcode",
+        "target": "productCode",
+        "regex": "^\\d{13}\\s+(?P<value>\\d{4,})$"
+      },
+      {
+        "source": "barcode",
+        "target": "barcode",
+        "regex": "^(?P<value>\\d{13})(?:\\s|$)"
+      },
+      {
+        "source": "description",
+        "target": "size",
+        "regex": "\\s(?P<value>SS|XS|S|M|L|LL|XL)\\s+\\(\\d+\\s*pcs\\)"
+      },
+      {
+        "source": "description",
+        "target": "colour",
+        "regex": "(?i)(?P<value>white|blue|black|pink)\\b"
+      }
+    ]
+  },
+  "normalization": {
+    "thousandsSeparator": ",",
+    "decimalSeparator": ".",
+    "stripSymbols": [
+      "US$",
+      "$"
+    ],
+    "dateFormats": [
+      "YYYY/MM/DD"
+    ]
+  },
+  "dictionaries": {
+    "colour": {
+      "white": "WHITE",
+      "blue": "BLUE"
+    },
+    "size": {
+      "S": "S",
+      "M": "M",
+      "L": "L",
+      "SS": {
+        "value": "XS",
+        "confirmed": false,
+        "note": "Japanese SS assumed = XS; confirm"
+      }
+    },
+    "uom": {
+      "boxes": {
+        "value": "BOX300",
+        "confirmed": false,
+        "note": "every line seen says '(300pcs)' per box; the box size is product-specific, confirm via master data"
+      }
+    }
+  },
+  "uomSource": [
+    "embeddedInQuantity"
+  ],
+  "skuRule": {
+    "template": "{productCode}-{colour}-{size}"
+  },
+  "policies": {
+    "zeroQuantity": "flag",
+    "zeroPrice": "flag",
+    "unknownDictionaryValue": "block",
+    "duplicateSkuOnPo": "warn",
+    "nonDateDeliveryTerm": "warn"
+  },
+  "validation": {
+    "requiredLineFields": [
+      "productCode",
+      "colour",
+      "size",
+      "quantity",
+      "uom",
+      "unitPrice"
+    ],
+    "checks": [
+      {
+        "type": "columnTotal",
+        "field": "quantity",
+        "printedTotal": "printedTotalQuantity",
+        "compareIn": "asWritten",
+        "blocking": true
+      },
+      {
+        "type": "columnTotal",
+        "field": "amount",
+        "printedTotal": "printedTotalAmount",
+        "compareIn": "asWritten",
+        "blocking": true
+      },
+      {
+        "type": "priceArithmetic",
+        "blocking": true
+      },
+      {
+        "type": "skuMaster",
+        "blocking": true
+      },
+      {
+        "type": "sellableUom",
+        "blocking": true
+      }
+    ]
+  },
+  "notes": "Synthetic test profile. Each line is two printed rows: a 13-digit barcode + item code + quantity with unit + price + amount, then the description on the row below. Colour and size are parsed from the description."
+}

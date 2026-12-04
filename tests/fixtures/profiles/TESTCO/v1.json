@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "customerCode": "TESTCO",
+  "customerName": "Synthetic Test Customer (not a real company)",
+  "profileVersion": 1,
+  "status": "draft",
+  "header": {
+    "poNumber": { "aliases": ["PO NO."], "strategy": "labelRight", "type": "string", "required": true },
+    "poDate": { "aliases": ["DATE"], "strategy": "labelRight", "type": "date", "formats": ["YYYY-MM-DD"], "required": true },
+    "printedTotalQuantity": { "strategy": "totalRow", "totalColumn": "quantity", "type": "decimal" }
+  },
+  "lineTable": {
+    "layout": "rowPerVariant",
+    "headerAnchors": ["ITEM", "SIZE", "QTY"],
+    "columns": { "ITEM": "productCode", "SIZE": "size", "QTY": "quantity" },
+    "rowRules": { "totalRowKeywords": ["TOTAL"], "stopAfterTotal": true }
+  },
+  "normalization": { "thousandsSeparator": ",", "decimalSeparator": ".", "dateFormats": ["YYYY-MM-DD"] },
+  "dictionaries": { "size": { "S": "S", "M": "M", "L": "L" } },
+  "uomSource": ["customerDefault"],
+  "defaultUom": "PCS",
+  "skuRule": { "template": "{productCode}-{size}" },
+  "validation": {
+    "requiredLineFields": ["productCode", "size", "quantity", "uom"],
+    "checks": [
+      { "type": "columnTotal", "field": "quantity", "printedTotal": "printedTotalQuantity", "compareIn": "asWritten", "blocking": true },
+      { "type": "skuMaster", "blocking": true }
+    ]
+  },
+  "notes": "Synthetic fixture for server tests. Everything in it is invented."
+}

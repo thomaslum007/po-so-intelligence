@@ -1,0 +1,40 @@
+# Real customer documents, master data and runtime storage: NEVER commit
+/corpus/
+/data/
+/exports/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+
+# Editors / OS
+.vscode/*
+!.vscode/settings.json
+.idea/
+Thumbs.db
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Local working folders (screenshots may show real customer POs; never commit)
+/10. Synthetic PO/
+/11. Pictures/
+
+# Real customer profiles (customer names, addresses, PO references). Only the generated schema and the
+# benchmark profile used by the core tests are committed; synthetic test profiles live in tests/fixtures/.
+/profiles/*/
+!/profiles/GLOBEX/
+
+# Tests that run against the real corpus: they name real documents and their values
+*_local.py

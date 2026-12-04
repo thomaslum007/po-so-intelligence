@@ -1,0 +1,25 @@
+{
+  "name": "erp-order-lines",
+  "description": "Example ERP sales-order import: one row per line, quantities in the base unit (pieces), plus the quantity as ordered. Synthetic example; replace with the real ERP layout (§27).",
+  "format": "csv",
+  "csv": {"delimiter": ",", "bom": true},
+  "columns": [
+    {"type": "field", "heading": "CustomerCode", "source": "customerCode"},
+    {"type": "field", "heading": "CustomerPO", "source": "poNumber"},
+    {"type": "field", "heading": "PODate", "source": "poDate", "dateFormat": "YYYY-MM-DD"},
+    {"type": "field", "heading": "RequiredDate", "source": "delivery", "dateFormat": "YYYY-MM-DD"},
+    {"type": "field", "heading": "DeliveryTerm", "source": "deliveryTerm"},
+    {"type": "field", "heading": "LineNo", "source": "lineNo"},
+    {"type": "field", "heading": "ItemCode", "source": "productCode"},
+    {"type": "field", "heading": "Colour", "source": "colour"},
+    {"type": "field", "heading": "Size", "source": "size"},
+    {"type": "field", "heading": "SKU", "source": "skuKey"},
+    {"type": "quantity", "heading": "Qty", "uomHeading": "UOM", "policy": {"kind": "base"}},
+    {"type": "quantity", "heading": "OrderedQty", "uomHeading": "OrderedUOM", "decimalPlaces": 0,
+     "policy": {"kind": "asOrdered"}},
+    {"type": "field", "heading": "SourceDocumentId", "source": "documentId"},
+    {"type": "field", "heading": "ProfileVersion", "source": "profileVersion"},
+    {"type": "field", "heading": "ApprovedBy", "source": "approver"},
+    {"type": "field", "heading": "ApprovedAt", "source": "approvedAt"}
+  ]
+}

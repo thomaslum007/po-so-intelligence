@@ -1,0 +1,1308 @@
+{
+  "$defs": {
+    "CodeTransform": {
+      "additionalProperties": false,
+      "properties": {
+        "stripPrefix": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Stripprefix",
+          "type": "array"
+        },
+        "stripSuffix": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Stripsuffix",
+          "type": "array"
+        },
+        "case": {
+          "default": "none",
+          "enum": [
+            "upper",
+            "lower",
+            "none"
+          ],
+          "title": "Case",
+          "type": "string"
+        },
+        "removeWhitespace": {
+          "default": false,
+          "title": "Removewhitespace",
+          "type": "boolean"
+        },
+        "zeroPad": {
+          "anyOf": [
+            {
+              "maximum": 40,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zeropad"
+        }
+      },
+      "title": "CodeTransform",
+      "type": "object"
+    },
+    "ColumnBoundary": {
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Header",
+          "type": "string"
+        },
+        "x0": {
+          "title": "X0",
+          "type": "number"
+        },
+        "x1": {
+          "title": "X1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "header",
+        "x0",
+        "x1"
+      ],
+      "title": "ColumnBoundary",
+      "type": "object"
+    },
+    "ColumnTotalCheck": {
+      "additionalProperties": false,
+      "description": "Sum of a line field equals a printed header total.\ncompareIn 'asWritten' sums the document's own numbers (detects wrong-column extraction);\n'base' sums base-UOM quantities (use when lines mix UOMs).",
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "columnTotal",
+          "title": "Type",
+          "type": "string"
+        },
+        "field": {
+          "$ref": "#/$defs/LineField"
+        },
+        "printedTotal": {
+          "$ref": "#/$defs/HeaderField"
+        },
+        "compareIn": {
+          "default": "asWritten",
+          "enum": [
+            "asWritten",
+            "base"
+          ],
+          "title": "Comparein",
+          "type": "string"
+        },
+        "blankAsZero": {
+          "default": false,
+          "title": "Blankaszero",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "field",
+        "printedTotal"
+      ],
+      "title": "ColumnTotalCheck",
+      "type": "object"
+    },
+    "DeriveRule": {
+      "additionalProperties": false,
+      "description": "Declarative split/extract: take ``target`` from ``source`` text with a regex (named group 'value').\nApplied to the original cell text, after continuation lines are merged. Never overwrites a value\nread from the target's own column unless target == source.",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/LineField"
+        },
+        "target": {
+          "$ref": "#/$defs/LineField"
+        },
+        "regex": {
+          "maxLength": 200,
+          "title": "Regex",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "regex"
+      ],
+      "title": "DeriveRule",
+      "type": "object"
+    },
+    "DictEntry": {
+      "additionalProperties": false,
+      "description": "A dictionary value that is not yet business-confirmed (e.g. LL -> XL pending §27 #6).\nLookups that hit an unconfirmed entry raise a review issue.",
+      "properties": {
+        "value": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "DictEntry",
+      "type": "object"
+    },
+    "Dictionaries": {
+      "additionalProperties": false,
+      "properties": {
+        "caseSensitive": {
+          "default": false,
+          "title": "Casesensitive",
+          "type": "boolean"
+        },
+        "colour": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/DictEntry"
+              }
+            ]
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Colour",
+          "type": "object"
+        },
+        "size": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/DictEntry"
+              }
+            ]
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Size",
+          "type": "object"
+        },
+        "uom": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/DictEntry"
+              }
+            ]
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Uom",
+          "type": "object"
+        },
+        "deliveryTerm": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/DictEntry"
+              }
+            ]
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Deliveryterm",
+          "type": "object"
+        }
+      },
+      "title": "Dictionaries",
+      "type": "object"
+    },
+    "FieldType": {
+      "enum": [
+        "string",
+        "text",
+        "date",
+        "dateOrTerm",
+        "decimal",
+        "integer"
+      ],
+      "title": "FieldType",
+      "type": "string"
+    },
+    "HeaderField": {
+      "enum": [
+        "poNumber",
+        "poDate",
+        "delivery",
+        "destination",
+        "paymentTerms",
+        "incoterm",
+        "currency",
+        "specialInstructions",
+        "printedTotalQuantity",
+        "printedTotalPackages",
+        "printedTotalAmount",
+        "printedLineCount"
+      ],
+      "title": "HeaderField",
+      "type": "string"
+    },
+    "HeaderFieldRule": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "strategy": {
+          "$ref": "#/$defs/HeaderStrategy",
+          "default": "labelRight"
+        },
+        "type": {
+          "$ref": "#/$defs/FieldType",
+          "default": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "formats": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Formats"
+        },
+        "twoDigitYear": {
+          "anyOf": [
+            {
+              "enum": [
+                "20YY",
+                "19YY"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Twodigityear"
+        },
+        "deliveryType": {
+          "anyOf": [
+            {
+              "enum": [
+                "requiredBy",
+                "ETD",
+                "ETA",
+                "shipDate"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deliverytype"
+        },
+        "regex": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regex"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Region"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "totalColumn": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LineField"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "valuePrefixes": {
+          "additionalProperties": {
+            "enum": [
+              "requiredBy",
+              "ETD",
+              "ETA",
+              "shipDate"
+            ],
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Valueprefixes",
+          "type": "object"
+        },
+        "multiline": {
+          "default": false,
+          "title": "Multiline",
+          "type": "boolean"
+        }
+      },
+      "title": "HeaderFieldRule",
+      "type": "object"
+    },
+    "HeaderStrategy": {
+      "enum": [
+        "labelRight",
+        "labelBelow",
+        "region",
+        "regex",
+        "totalRow"
+      ],
+      "title": "HeaderStrategy",
+      "type": "string"
+    },
+    "Identification": {
+      "additionalProperties": false,
+      "properties": {
+        "letterheadText": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Letterheadtext",
+          "type": "array"
+        },
+        "addressFragments": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Addressfragments",
+          "type": "array"
+        },
+        "senderPatterns": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Senderpatterns",
+          "type": "array"
+        }
+      },
+      "title": "Identification",
+      "type": "object"
+    },
+    "Layout": {
+      "enum": [
+        "rowPerVariant",
+        "sizeMatrix",
+        "grouped",
+        "variantRowsWithContinuedDescription"
+      ],
+      "title": "Layout",
+      "type": "string"
+    },
+    "LineCountCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "lineCount",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "LineCountCheck",
+      "type": "object"
+    },
+    "LineField": {
+      "enum": [
+        "productCode",
+        "productType",
+        "description",
+        "descriptionFragment",
+        "colour",
+        "size",
+        "quantity",
+        "uom",
+        "quantityWithUom",
+        "unitPrice",
+        "priceUom",
+        "amount",
+        "printedPackQty",
+        "printedPackageCount",
+        "rowTotal",
+        "barcode",
+        "lineDeliveryDate",
+        "notes",
+        "ignore"
+      ],
+      "title": "LineField",
+      "type": "string"
+    },
+    "LineTable": {
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "$ref": "#/$defs/Layout"
+        },
+        "headerAnchors": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Headeranchors",
+          "type": "array"
+        },
+        "headerRowsAbove": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Headerrowsabove",
+          "type": "integer"
+        },
+        "headerRowsBelow": {
+          "default": 0,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Headerrowsbelow",
+          "type": "integer"
+        },
+        "columns": {
+          "additionalProperties": {
+            "$ref": "#/$defs/LineField"
+          },
+          "propertyNames": {
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "title": "Columns",
+          "type": "object"
+        },
+        "sizeColumns": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "propertyNames": {
+                "maxLength": 200,
+                "minLength": 1
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sizecolumns"
+        },
+        "columnBoundaries": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ColumnBoundary"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Columnboundaries"
+        },
+        "unitColumnMeaning": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UnitColumnMeaning"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rowRules": {
+          "$ref": "#/$defs/RowRules"
+        },
+        "sizeAttributePatterns": {
+          "items": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "title": "Sizeattributepatterns",
+          "type": "array"
+        },
+        "sizeAttributeMeaning": {
+          "anyOf": [
+            {
+              "enum": [
+                "productSpec",
+                "perSizeAttribute"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sizeattributemeaning"
+        },
+        "derive": {
+          "items": {
+            "$ref": "#/$defs/DeriveRule"
+          },
+          "title": "Derive",
+          "type": "array"
+        }
+      },
+      "required": [
+        "layout",
+        "headerAnchors",
+        "columns"
+      ],
+      "title": "LineTable",
+      "type": "object"
+    },
+    "MatrixRowTotalCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "matrixRowTotal",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "MatrixRowTotalCheck",
+      "type": "object"
+    },
+    "Normalization": {
+      "additionalProperties": false,
+      "properties": {
+        "decimalSeparator": {
+          "anyOf": [
+            {
+              "enum": [
+                ".",
+                ","
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decimalseparator"
+        },
+        "thousandsSeparator": {
+          "anyOf": [
+            {
+              "enum": [
+                ",",
+                ".",
+                " ",
+                "'"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thousandsseparator"
+        },
+        "stripSymbols": {
+          "items": {
+            "maxLength": 5,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Stripsymbols",
+          "type": "array"
+        },
+        "stripInsignificantDecimals": {
+          "default": false,
+          "title": "Stripinsignificantdecimals",
+          "type": "boolean"
+        },
+        "dateFormats": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Dateformats",
+          "type": "array"
+        },
+        "twoDigitYear": {
+          "anyOf": [
+            {
+              "enum": [
+                "20YY",
+                "19YY"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Twodigityear"
+        },
+        "productCode": {
+          "$ref": "#/$defs/CodeTransform"
+        }
+      },
+      "title": "Normalization",
+      "type": "object"
+    },
+    "PackConsistencyCheck": {
+      "additionalProperties": false,
+      "description": "Printed pack quantity (ordered-UOM units per packUom) must match master data / override.",
+      "properties": {
+        "blocking": {
+          "default": false,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "packConsistency",
+          "title": "Type",
+          "type": "string"
+        },
+        "packUom": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Packuom",
+          "type": "string"
+        },
+        "printedField": {
+          "$ref": "#/$defs/LineField",
+          "default": "printedPackQty"
+        }
+      },
+      "required": [
+        "type",
+        "packUom"
+      ],
+      "title": "PackConsistencyCheck",
+      "type": "object"
+    },
+    "Policies": {
+      "additionalProperties": false,
+      "properties": {
+        "zeroQuantity": {
+          "default": "flag",
+          "enum": [
+            "keep",
+            "flag",
+            "block",
+            "drop"
+          ],
+          "title": "Zeroquantity",
+          "type": "string"
+        },
+        "zeroPrice": {
+          "default": "flag",
+          "enum": [
+            "allow",
+            "flag",
+            "block"
+          ],
+          "title": "Zeroprice",
+          "type": "string"
+        },
+        "unknownDictionaryValue": {
+          "default": "block",
+          "enum": [
+            "warn",
+            "block"
+          ],
+          "title": "Unknowndictionaryvalue",
+          "type": "string"
+        },
+        "duplicateSkuOnPo": {
+          "default": "warn",
+          "enum": [
+            "allow",
+            "warn",
+            "block"
+          ],
+          "title": "Duplicateskuonpo",
+          "type": "string"
+        },
+        "nonDateDeliveryTerm": {
+          "default": "warn",
+          "enum": [
+            "allow",
+            "warn",
+            "block"
+          ],
+          "title": "Nondatedeliveryterm",
+          "type": "string"
+        },
+        "ocrSkuMaster": {
+          "default": "block",
+          "enum": [
+            "warn",
+            "block"
+          ],
+          "title": "Ocrskumaster",
+          "type": "string"
+        }
+      },
+      "title": "Policies",
+      "type": "object"
+    },
+    "PriceArithmeticCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "priceArithmetic",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "PriceArithmeticCheck",
+      "type": "object"
+    },
+    "ProfileStatus": {
+      "enum": [
+        "draft",
+        "testing",
+        "pendingApproval",
+        "approved",
+        "retired"
+      ],
+      "title": "ProfileStatus",
+      "type": "string"
+    },
+    "Region": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "x0": {
+          "title": "X0",
+          "type": "number"
+        },
+        "top": {
+          "title": "Top",
+          "type": "number"
+        },
+        "x1": {
+          "title": "X1",
+          "type": "number"
+        },
+        "bottom": {
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "page",
+        "x0",
+        "top",
+        "x1",
+        "bottom"
+      ],
+      "title": "Region",
+      "type": "object"
+    },
+    "RowArithmeticCheck": {
+      "additionalProperties": false,
+      "description": "product(factors) * constant == result, per line. E.g. packQty * packageCount == quantity, or\nprintedPackageCount * 50 == quantity when the pack size is printed once in the header (\"50PRS/CTN\").",
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "rowArithmetic",
+          "title": "Type",
+          "type": "string"
+        },
+        "factors": {
+          "items": {
+            "$ref": "#/$defs/LineField"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Factors",
+          "type": "array"
+        },
+        "constant": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constant"
+        },
+        "result": {
+          "$ref": "#/$defs/LineField"
+        }
+      },
+      "required": [
+        "type",
+        "factors",
+        "result"
+      ],
+      "title": "RowArithmeticCheck",
+      "type": "object"
+    },
+    "RowRules": {
+      "additionalProperties": false,
+      "properties": {
+        "totalRowKeywords": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Totalrowkeywords",
+          "type": "array"
+        },
+        "chargeRowKeywords": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Chargerowkeywords",
+          "type": "array"
+        },
+        "stopKeywords": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Stopkeywords",
+          "type": "array"
+        },
+        "stopAfterTotal": {
+          "default": true,
+          "title": "Stopaftertotal",
+          "type": "boolean"
+        },
+        "afterTotalRows": {
+          "default": "block",
+          "enum": [
+            "block",
+            "warn"
+          ],
+          "title": "Aftertotalrows",
+          "type": "string"
+        },
+        "descriptionOnlyRows": {
+          "default": "comment",
+          "enum": [
+            "comment",
+            "continuation"
+          ],
+          "title": "Descriptiononlyrows",
+          "type": "string"
+        },
+        "dataRequires": {
+          "items": {
+            "$ref": "#/$defs/LineField"
+          },
+          "title": "Datarequires",
+          "type": "array"
+        },
+        "skipBlankRows": {
+          "default": true,
+          "title": "Skipblankrows",
+          "type": "boolean"
+        }
+      },
+      "title": "RowRules",
+      "type": "object"
+    },
+    "SellableUomCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "sellableUom",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SellableUomCheck",
+      "type": "object"
+    },
+    "SkuMasterCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "default": true,
+          "title": "Blocking",
+          "type": "boolean"
+        },
+        "type": {
+          "const": "skuMaster",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "SkuMasterCheck",
+      "type": "object"
+    },
+    "SkuRule": {
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "default": "{productCode}-{colour}-{size}",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "title": "SkuRule",
+      "type": "object"
+    },
+    "UnitColumnMeaning": {
+      "enum": [
+        "quantity",
+        "price",
+        "quantityAndPrice"
+      ],
+      "title": "UnitColumnMeaning",
+      "type": "string"
+    },
+    "UomSource": {
+      "enum": [
+        "column",
+        "embeddedInQuantity",
+        "headerStatement",
+        "customerDefault"
+      ],
+      "title": "UomSource",
+      "type": "string"
+    },
+    "ValidationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "requiredLineFields": {
+          "items": {
+            "$ref": "#/$defs/LineField"
+          },
+          "title": "Requiredlinefields",
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "columnTotal": "#/$defs/ColumnTotalCheck",
+                "lineCount": "#/$defs/LineCountCheck",
+                "matrixRowTotal": "#/$defs/MatrixRowTotalCheck",
+                "packConsistency": "#/$defs/PackConsistencyCheck",
+                "priceArithmetic": "#/$defs/PriceArithmeticCheck",
+                "rowArithmetic": "#/$defs/RowArithmeticCheck",
+                "sellableUom": "#/$defs/SellableUomCheck",
+                "skuMaster": "#/$defs/SkuMasterCheck"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/RowArithmeticCheck"
+              },
+              {
+                "$ref": "#/$defs/ColumnTotalCheck"
+              },
+              {
+                "$ref": "#/$defs/MatrixRowTotalCheck"
+              },
+              {
+                "$ref": "#/$defs/PriceArithmeticCheck"
+              },
+              {
+                "$ref": "#/$defs/LineCountCheck"
+              },
+              {
+                "$ref": "#/$defs/PackConsistencyCheck"
+              },
+              {
+                "$ref": "#/$defs/SkuMasterCheck"
+              },
+              {
+                "$ref": "#/$defs/SellableUomCheck"
+              }
+            ]
+          },
+          "title": "Checks",
+          "type": "array"
+        }
+      },
+      "title": "ValidationConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "customerCode": {
+      "pattern": "^[A-Z0-9_\\-]{1,40}$",
+      "title": "Customercode",
+      "type": "string"
+    },
+    "customerName": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Customername",
+      "type": "string"
+    },
+    "profileVersion": {
+      "minimum": 1,
+      "title": "Profileversion",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/ProfileStatus",
+      "default": "draft"
+    },
+    "identification": {
+      "$ref": "#/$defs/Identification"
+    },
+    "header": {
+      "additionalProperties": {
+        "$ref": "#/$defs/HeaderFieldRule"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/HeaderField"
+      },
+      "title": "Header",
+      "type": "object"
+    },
+    "extraFields": {
+      "patternProperties": {
+        "^[a-z][A-Za-z0-9]{0,39}$": {
+          "$ref": "#/$defs/HeaderFieldRule"
+        }
+      },
+      "title": "Extrafields",
+      "type": "object"
+    },
+    "lineTable": {
+      "$ref": "#/$defs/LineTable"
+    },
+    "normalization": {
+      "$ref": "#/$defs/Normalization"
+    },
+    "dictionaries": {
+      "$ref": "#/$defs/Dictionaries"
+    },
+    "uomSource": {
+      "items": {
+        "$ref": "#/$defs/UomSource"
+      },
+      "title": "Uomsource",
+      "type": "array"
+    },
+    "defaultUom": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Defaultuom"
+    },
+    "skuRule": {
+      "$ref": "#/$defs/SkuRule"
+    },
+    "policies": {
+      "$ref": "#/$defs/Policies"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationConfig"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "customerCode",
+    "customerName",
+    "profileVersion",
+    "lineTable"
+  ],
+  "title": "PO/SO Intelligence customer profile",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

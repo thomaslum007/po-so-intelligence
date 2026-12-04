@@ -1,0 +1,125 @@
+:root { font-family: system-ui, "Segoe UI", sans-serif; font-size: 14px; color: #1d2433; background: #f6f7f9; }
+body { margin: 0; }
+.app { max-width: 1280px; margin: 0 auto; padding: 0 16px 40px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #d9dde5; }
+.brand { font-weight: 600; font-size: 16px; color: inherit; text-decoration: none; }
+section { background: #fff; border: 1px solid #e1e4ea; border-radius: 6px; padding: 12px 16px; margin-top: 16px; }
+h2, h3 { margin: 4px 0 12px; }
+table { border-collapse: collapse; width: 100%; }
+table.narrow { width: auto; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #eef0f3; vertical-align: top; }
+th { font-weight: 600; color: #4a5468; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.blocking td { background: #fff1f0; }
+.muted { color: #6b7488; }
+.error { color: #b42318; }
+.raw { color: #8a93a6; font-size: 12px; }
+.cell-problem { text-decoration: underline wavy #d92d20; }
+.upload { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.upload label { display: flex; flex-direction: column; gap: 4px; }
+.upload label.check { flex-direction: row; align-items: center; }
+button { padding: 6px 12px; border: 1px solid #b8bfcc; border-radius: 4px; background: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.actions { display: flex; gap: 8px; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.badge.ok { background: #e7f6ec; color: #146c2e; }
+.badge.bad { background: #fdecea; color: #b42318; }
+.tag { margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px; background: #eef0f3; }
+.tag.warn { background: #fff4e5; color: #9a5b00; }
+.status { padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #eef0f3; white-space: nowrap; }
+.s-pending_review { background: #e7f6ec; color: #146c2e; }
+.s-exception, .s-failed { background: #fdecea; color: #b42318; }
+.s-queued, .s-processing, .s-uploaded { background: #e8f0fe; color: #1a56c4; }
+.app.wide { max-width: none; }
+.review { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.review-pdf { background: #fff; border: 1px solid #e1e4ea; border-radius: 6px; padding: 8px; }
+.review-data section:first-child { margin-top: 0; }
+.pdf-page { position: relative; }
+.pdf-page canvas { display: block; }
+.evidence { position: absolute; border: 2px solid #e8590c; background: rgba(232, 89, 12, 0.15); border-radius: 2px; pointer-events: none; }
+.pager { display: flex; gap: 6px; margin-bottom: 8px; }
+.pager button.on { background: #1a56c4; color: #fff; border-color: #1a56c4; }
+.gridcell { border: 1px solid transparent; background: none; padding: 1px 4px; font: inherit; cursor: pointer; text-align: left; }
+.gridcell:hover { border-color: #b8bfcc; }
+.gridcell.picked { border-color: #e8590c; background: #fff4e6; }
+.nav { display: flex; gap: 4px; margin-right: auto; margin-left: 24px; }
+.nav a { padding: 4px 10px; border-radius: 4px; color: #4a5468; text-decoration: none; }
+.nav a.on { background: #e8f0fe; color: #1a56c4; }
+label.button { padding: 6px 12px; border: 1px solid #b8bfcc; border-radius: 4px; background: #fff; cursor: pointer; }
+.tabs { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+.tabs button.on { background: #1a56c4; color: #fff; border-color: #1a56c4; }
+.tabs .spacer { flex: 1; }
+textarea.json { width: 100%; min-height: 520px; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; box-sizing: border-box; }
+.problems { color: #b42318; margin: 6px 0 10px; padding-left: 20px; }
+.problems code { background: #fdecea; padding: 0 4px; border-radius: 3px; }
+.ok-text { color: #146c2e; margin: 6px 0 10px; }
+.forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+.forms details { margin-bottom: 8px; }
+.forms summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.tag.ok { background: #e7f6ec; color: #146c2e; }
+.p-draft, .o-draft, .m-draft { background: #eef0f3; }
+.p-testing { background: #e8f0fe; color: #1a56c4; }
+.p-pendingApproval { background: #fff4e5; color: #9a5b00; }
+.p-approved, .o-approved, .m-active { background: #e7f6ec; color: #146c2e; }
+.p-retired, .o-retired, .m-retired { background: #f2f3f5; color: #8a93a6; }
+.m-invalid { background: #fdecea; color: #b42318; }
+table.audit td.detail { color: #4a5468; font-size: 12px; word-break: break-word; }
+td.actions { display: table-cell; }
+td.actions button { margin-right: 4px; }
+.upload + table { margin-top: 12px; }
+.review-top { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.review-top .spacer, .pager .spacer { flex: 1; }
+.review-top input.reason { width: 280px; padding: 5px 8px; }
+button.primary { background: #1a56c4; color: #fff; border-color: #1a56c4; }
+button.small { padding: 1px 6px; font-size: 12px; }
+.small { font-size: 12px; }
+.banner { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.recon { padding: 4px 10px; border-radius: 6px; font-size: 13px; }
+.r-ok { background: #e7f6ec; color: #146c2e; }
+.r-mismatch { background: #fdecea; color: #b42318; font-weight: 600; }
+.r-notEvaluated { background: #f2f3f5; color: #6b7488; }
+.warn-text { color: #9a5b00; }
+.bulk { background: #fff4e5; border: 1px solid #f5d29a; border-radius: 6px; padding: 8px 12px; }
+.review-pdf { position: sticky; top: 8px; }
+.pdf-scroll { max-height: calc(100vh - 210px); overflow: auto; }
+.evidence-info { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; padding: 6px 2px 0; }
+.evidence-info .edited { color: #7a3ecf; }
+.grid-wrap { overflow-x: auto; outline: none; }
+.grid-wrap:focus-visible { box-shadow: 0 0 0 2px #c9d8f8; }
+table.grid td { padding: 0 2px; white-space: nowrap; }
+table.grid th { white-space: nowrap; font-size: 12px; }
+.gc { padding: 2px 4px; border: 1px solid transparent; min-width: 28px; min-height: 18px; cursor: cell; }
+.gc:hover { border-color: #b8bfcc; }
+.gc.picked { border-color: #e8590c; background: #fff4e6; }
+.gc.edited { color: #7a3ecf; font-style: italic; }
+.ro { color: #4a5468; background: #f6f7f9; padding: 2px 4px; display: inline-block; cursor: help; }
+.ro.bad { color: #b42318; background: #fdecea; }
+input.cell-editor { width: 100%; min-width: 90px; box-sizing: border-box; font: inherit; padding: 1px 3px; border: 2px solid #1a56c4; }
+.row-actions button { padding: 0 6px; margin-left: 2px; font-size: 12px; }
+.tag.bad { background: #fdecea; color: #b42318; }
+table.issues tr { cursor: pointer; }
+table.issues tr:hover td { background: #f6f8fc; }
+button.small.on { background: #1a56c4; color: #fff; }
+.s-approved { background: #e7f6ec; color: #146c2e; }
+.s-rejected { background: #f2f3f5; color: #6b7488; }
+.pdf-scroll { scrollbar-gutter: stable; }
+.test-export { margin: 10px 0; }
+.test-export summary { list-style: none; cursor: pointer; }
+.test-export label { display: inline-flex; gap: 6px; margin-right: 12px; align-items: center; }
+.pdf-page.teaching { cursor: crosshair; }
+.teach-box { position: absolute; border: 2px dashed #1f6feb; background: rgba(31, 111, 235, 0.08); pointer-events: none; }
+.teach-pop { position: absolute; z-index: 5; background: #fff; border: 1px solid #c9ced6; border-radius: 6px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; font-size: 13px; cursor: default; }
+.pager button.on { background: #1f6feb; color: #fff; }
+button.link { background: none; border: none; color: #0b57d0; text-decoration: underline; padding: 0; cursor: pointer; }
+.evidence-list { border: 1px solid #e3e6ea; border-radius: 6px; padding: 6px 12px; margin-top: 10px; background: #fafbfc; }
+.run-doc { margin-top: 16px; }
+.explain { display: inline-flex; gap: 6px; }
+.explain input { min-width: 220px; }
+table.diff code { white-space: pre-wrap; word-break: break-all; }
+
+/* Phase 6: LLM output is always labelled */
+.llm-tag { display: inline-block; background: #fff4d6; color: #7a5200; border: 1px solid #e8c96a; border-radius: 3px;
+  padding: 0 5px; font-size: 11px; font-weight: 600; }
+.llm-panel { border-left: 3px solid #e8c96a; padding-left: 10px; }
+.llm-explain { margin-top: 4px; padding: 4px 6px; background: #fffaf0; border: 1px dashed #e8c96a; }
+.llm-explain ul { margin: 2px 0 0 16px; padding: 0; }

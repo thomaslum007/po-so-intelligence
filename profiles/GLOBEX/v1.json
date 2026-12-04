@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "customerCode": "GLOBEX",
+  "customerName": "Globex Japan Co., Ltd.",
+  "profileVersion": 1,
+  "status": "draft",
+  "identification": {
+    "letterheadText": ["GLOBEX JAPAN CO.,LTD."],
+    "addressFragments": ["SAMPLE-CITY"]
+  },
+  "header": {
+    "poNumber": { "aliases": ["F・O№", "F-ONo.", "F-O No."], "strategy": "labelRight", "type": "string", "required": true },
+    "poDate": { "aliases": ["DATE"], "strategy": "labelRight", "type": "date", "formats": ["DD-Mon-YY"], "twoDigitYear": "20YY", "required": true },
+    "delivery": {
+      "aliases": ["SHIPMENT"], "strategy": "labelRight", "type": "dateOrTerm",
+      "formats": ["DD-Mon-YY"], "twoDigitYear": "20YY",
+      "valuePrefixes": { "ETD": "ETD", "ETA": "ETA" }
+    },
+    "destination": { "aliases": ["DESTINATION"], "strategy": "labelRight", "type": "text" },
+    "paymentTerms": { "aliases": ["PAYMENT"], "strategy": "labelRight", "type": "text" },
+    "specialInstructions": { "aliases": ["REMARKS"], "strategy": "labelRight", "type": "text", "multiline": true },
+    "incoterm": { "strategy": "regex", "regex": "^(?P<value>(?:FOB|CIF|CFR|EXW|FCA|DAP|DDP)(?: [A-Z]{3,})?)$", "type": "string" },
+    "printedTotalQuantity": { "strategy": "totalRow", "totalColumn": "quantity", "type": "decimal" },
+    "printedTotalPackages": { "strategy": "totalRow", "totalColumn": "printedPackageCount", "type": "decimal" },
+    "printedTotalAmount": { "strategy": "totalRow", "totalColumn": "amount", "type": "decimal" }
+  },
+  "lineTable": {
+    "layout": "variantRowsWithContinuedDescription",
+    "headerAnchors": ["Item№", "description", "color", "size"],
+    "columns": {
+      "Item№": "productCode",
+      "description": "descriptionFragment",
+      "color": "colour",
+      "size": "size",
+      "Q'TY/ctn": "printedPackQty",
+      "Q'TY": "quantity",
+      "UNIT": "uom",
+      "PRICE": "unitPrice",
+      "AMOUNT": "amount",
+      "ctn Q'TY": "printedPackageCount"
+    },
+    "unitColumnMeaning": "quantityAndPrice",
+    "rowRules": {
+      "totalRowKeywords": ["total"],
+      "stopKeywords": ["SHIPMENT", "DESTINATION", "PAYMENT", "REMARKS"],
+      "stopAfterTotal": true,
+      "afterTotalRows": "block",
+      "descriptionOnlyRows": "comment",
+      "skipBlankRows": true
+    },
+    "sizeAttributePatterns": ["\\(M?\\d+(?:\\.\\d+)?(?:±\\d+(?:\\.\\d+)?)?g\\)"]
+  },
+  "normalization": {
+    "thousandsSeparator": ",",
+    "decimalSeparator": ".",
+    "stripSymbols": ["$"],
+    "dateFormats": ["DD-Mon-YY"],
+    "twoDigitYear": "20YY",
+    "productCode": { "stripPrefix": ["#"] }
+  },
+  "dictionaries": {
+    "colour": { "blue": "BLUE", "White": "WHITE", "Pink": "PINK" },
+    "size": {
+      "XS": "XS", "S": "S", "M": "M", "L": "L",
+      "LL": { "value": "XL", "confirmed": false, "note": "Pending business decision §27 #6" }
+    },
+    "uom": { "/100P": "BOX100", "/200P": "BOX200", "/250P": "BOX250" },
+    "deliveryTerm": {
+      "Shortest Delivery Time": "ASAP",
+      "The earliest schedule": { "value": "ASAP", "confirmed": false, "note": "Assumed same as 'Shortest Delivery Time'" }
+    }
+  },
+  "uomSource": ["column"],
+  "skuRule": { "template": "{productCode}-{colour}-{size}" },
+  "policies": {
+    "zeroQuantity": "flag",
+    "zeroPrice": "allow",
+    "unknownDictionaryValue": "block",
+    "duplicateSkuOnPo": "warn",
+    "nonDateDeliveryTerm": "warn"
+  },
+  "validation": {
+    "requiredLineFields": ["productCode", "colour", "size", "quantity", "uom"],
+    "checks": [
+      { "type": "rowArithmetic", "factors": ["printedPackQty", "printedPackageCount"], "result": "quantity", "blocking": true },
+      { "type": "columnTotal", "field": "quantity", "printedTotal": "printedTotalQuantity", "compareIn": "asWritten", "blocking": true },
+      { "type": "columnTotal", "field": "printedPackageCount", "printedTotal": "printedTotalPackages", "compareIn": "asWritten", "blankAsZero": true, "blocking": true },
+      { "type": "columnTotal", "field": "amount", "printedTotal": "printedTotalAmount", "compareIn": "asWritten", "blocking": true },
+      { "type": "priceArithmetic", "blocking": true },
+      { "type": "packConsistency", "packUom": "CTN", "blocking": false },
+      { "type": "skuMaster", "blocking": true },
+      { "type": "sellableUom", "blocking": true }
+    ]
+  },
+  "notes": "Draft. Corrected against real POs GX00000001 and GX00000002-2 (labels F・O№/Item№, SHIPMENT with ETD prefix, multi-line REMARKS, rows after total). Before approval confirm §27 #6 (LL->XL), #7 (weight specs), #9 (zero prices), and whether rows after the total (e.g. #2060 Inner Box / Out Carton) are order lines."
+}
