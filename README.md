@@ -276,3 +276,8 @@ cd ..\server
 | `tests/fixtures/` | Synthetic test data (TESTCO profile, PO and master-data generators) |
 | `bench/` | OCR and LLM benchmark scripts |
 | `corpus/`, `data/` | Real POs, ground truth, master data, the app's database. **Git-ignored, never committed** |
+
+## Licence
+
+[MIT](LICENSE) © 2026 thomaslum007. Third-party libraries, OCR engines and the optional LLM model keep their own
+licences; see [docs/LICENSES.md](docs/LICENSES.md).
