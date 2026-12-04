@@ -135,19 +135,100 @@ and regression, local LLM, hardening). Not yet met for production (details in [d
 - accuracy against verified truth files is not yet measured;
 - no logins or roles, so use on a single trusted PC only.
 
-## Quick start (Windows, PowerShell)
+## Getting started (Windows, PowerShell)
+
+Run every command from the repository folder. Needs Python 3.12+ (3.14 used here) and Node.js 24.
+
+### 1. One-time setup
 
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e "core[pdf,master,dev]" -e "server[dev]"
-cd web; npm ci; npm run build; cd ..          # builds web/dist, served by the API server
-.\.venv\Scripts\po-server.exe serve           # http://127.0.0.1:8000 (API docs: /api/docs)
+cd web; npm ci; npm run build; cd ..       # builds the web UI into web/dist (served by the API server)
 ```
 
-The server imports customer profiles from `profiles/` on start (always as drafts: test, then approve them under
-*Customers & profiles*), keeps its database and stored originals in `data/`, and starts one supervised worker.
-Settings are `PO_*` environment variables, for example `PO_OCR_ENGINE=none|rapidocr|tesseract` and
-`PO_LLM_ENGINE=none|ollama`; full table in [docs/INSTALL.md](docs/INSTALL.md) §4.
+Optional extras, only if you need them:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e "server[ocr]"   # RapidOCR, to read scanned POs
+ollama pull qwen3:4b                                          # local LLM model (install Ollama first)
+```
+
+### 2. Start the app
+
+```powershell
+.\.venv\Scripts\po-server.exe serve
+```
+
+Open **http://127.0.0.1:8000**. This one command starts everything the app needs: the API, the web UI and the
+background worker that processes documents. The database is created or upgraded automatically on start, in `data/`.
+
+- **Running?** The badge at the top right of the page says *worker running*. The API also answers at
+  http://127.0.0.1:8000/api/v1/health, and the API documentation is at http://127.0.0.1:8000/api/docs.
+- **Stop:** press `Ctrl+C` in the PowerShell window. The worker stops with it.
+- **Another port:** `$env:PO_PORT = "8001"` before `serve`. The app always listens on 127.0.0.1 only.
+
+### 3. Optional services: OCR and the local LLM
+
+Both are **off by default**. Turn them on with environment variables in the same PowerShell window, then start
+the server. The settings last until that window is closed.
+
+```powershell
+# Scanned POs: read pages without a text layer
+$env:PO_OCR_ENGINE = "rapidocr"        # or "tesseract" (installed separately); "none" = off
+
+# Local LLM assistance: proposals, issue explanations, draft profiles
+ollama list                            # Ollama must be running (desktop app, or `ollama serve` in another window)
+$env:PO_LLM_ENGINE = "ollama"          # model: qwen3:4b by default (PO_LLM_MODEL)
+
+.\.venv\Scripts\po-server.exe serve
+```
+
+Run one of the two at a time on a 16 GB PC; together they can run out of memory. Every setting is listed in
+[docs/INSTALL.md](docs/INSTALL.md) §4.
+
+### 4. First run: from upload to export
+
+1. **Customers & profiles:** profiles in `profiles/` are imported on start as *drafts*. Open the customer, check the
+   profile and approve it; production uploads need an approved profile (test mode works with a draft).
+2. **Master data:** import the product workbook (format: [docs/MASTER_DATA_FORMAT.md](docs/MASTER_DATA_FORMAT.md))
+   and click *Activate*.
+3. **Documents:** choose the customer, pick the PO and click *Upload and process*. Open *Review and approve* when it
+   is processed.
+4. **Export:** choose a template and export the approved orders. Files are kept in `data/exports/`.
+
+### Try it with synthetic data
+
+No real POs needed: this generates a sample PO and a matching master-data workbook for the synthetic `TESTCO`
+customer, and runs the app on a separate data folder.
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sys; sys.path.insert(0, 'tests/fixtures'); from pathlib import Path; from synthetic_po import write_po; from synthetic_master import write_workbook; d = Path('demo'); d.mkdir(exist_ok=True); write_po(d / 'PO-T-1001.pdf'); write_workbook(d / 'master.xlsx'); print('written to', d.resolve())"
+$env:PO_DATA_DIR = "demo\data"
+$env:PO_PROFILES_DIR = "tests\fixtures\profiles"
+.\.venv\Scripts\po-server.exe serve
+```
+
+Then approve the `TESTCO` profile, import and activate `demo\master.xlsx`, and upload `demo\PO-T-1001.pdf` for
+`TESTCO`. Delete the `demo` folder to start over (it is git-ignored).
+
+### Working on the web UI
+
+For live reload while editing `web/src`, run two windows:
+
+```powershell
+.\.venv\Scripts\po-server.exe serve        # window 1: API and worker on port 8000
+cd web; npm run dev                        # window 2: http://127.0.0.1:5173 (forwards /api to port 8000)
+```
+
+### After pulling new changes
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e "core[pdf,master,dev]" -e "server[dev]"   # if dependencies changed
+cd web; npm ci; npm run build; cd ..                                                    # rebuild the UI
+```
+
+Database changes are applied automatically the next time the server starts.
 
 ## Common commands
 
